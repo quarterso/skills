@@ -1,0 +1,5 @@
+# The Python helpers only. ruff 0.17.5 also formats Python fenced in Markdown; the skills' SKILL.md
+# files are source and their exports are generated from them, so Markdown is excluded from formatting
+# to keep the skills byte-for-byte. ruff check is Python-only already. Pinned ruff: python/requirements-lint.txt.
+[format]
+exclude = ["*.md", "*.mdc"]

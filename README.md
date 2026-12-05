@@ -85,7 +85,6 @@ sha256sum -c SHA256SUMS
 - No crate or PyPI publishing; distribution is a GitHub release only.
 - The MCP server listings and the Claude plugin directory submission are tracked in the family repository, not here.
 - CI runs Linux jobs only while the repository is private; there are no macOS jobs because this repository has no compiled code.
-- No ruff lint job yet. The monorepo linted `python/` only, so the helpers moved here (`plugins/quarter/export_skills.py`, `scripts/`) were never ruff-checked and are not clean. Reformatting them is a follow-up PR, not part of this behaviour-preserving split; the pinned ruff in `python/requirements-lint.txt` is kept ready for it.
 - CodeQL is not a workflow file; it is turned on as GitHub's default setup at go-public, with the rulesets.
 
 See the family page: [quarterso/quarter](https://github.com/quarterso/quarter).
