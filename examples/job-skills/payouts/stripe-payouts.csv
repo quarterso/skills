@@ -1,0 +1,5 @@
+payout_id,created,arrival_date,amount,currency,status
+po_0001,2026-11-02,2026-11-04,124050,usd,paid
+po_0002,2026-11-09,2026-11-11,98720,usd,paid
+po_0003,2026-11-16,2026-11-18,210000,usd,paid
+po_0004,2026-11-23,2026-11-25,45500,usd,paid

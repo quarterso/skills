@@ -8,6 +8,9 @@ Writes, next to this file:
   exports/AGENTS.md                          every skill in one file, for clients that read AGENTS.md
   exports/prompt-pack.md                     every skill as a copy-paste prompt, for chat apps
 --check exits 1 when a written file differs from what the skills would produce, so the copies never drift.
+
+Only the Quarter Guard money skills are exported (GUARD below). The job skills (did-my-payouts-land and the
+rest) drive Claude Code tools and are not coding rules, so they are not exported to other tools.
 """
 
 import re
@@ -16,6 +19,15 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "exports"
+# The six Quarter Guard money skills, in reading order. These are the only skills exported.
+GUARD = (
+    "money-in-minor-units",
+    "business-days-and-arrivals",
+    "stripe-webhooks-idempotent",
+    "stripe-app-sync",
+    "double-entry-ledger",
+    "reconcile-payouts",
+)
 NOTE = (
     "Generated from the Quarter Guard money skills (plugins/quarter/skills) by export_skills.py. "
     "Edit the skills, not this file."
@@ -23,17 +35,19 @@ NOTE = (
 
 
 def skills():
-    for d in sorted(
-        p for p in (HERE / "skills").iterdir() if (p / "SKILL.md").is_file()
-    ):
-        text = (d / "SKILL.md").read_text(encoding="utf-8")
+    for name in GUARD:
+        d = HERE / "skills" / name
+        skill = d / "SKILL.md"
+        if not skill.is_file():
+            raise SystemExit(f"{name}: no SKILL.md (listed in GUARD)")
+        text = skill.read_text(encoding="utf-8")
         m = re.match(r"---\n(.*?)\n---\n(.*)", text, re.DOTALL)
         if not m:
-            raise SystemExit(f"{d.name}: SKILL.md has no frontmatter")
+            raise SystemExit(f"{name}: SKILL.md has no frontmatter")
         meta = dict(
             line.split(": ", 1) for line in m.group(1).splitlines() if ": " in line
         )
-        yield d.name, meta["description"].strip(), m.group(2).strip()
+        yield name, meta["description"].strip(), m.group(2).strip()
 
 
 def files():

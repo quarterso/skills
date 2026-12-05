@@ -48,6 +48,10 @@ Part of Quarter Guard, Quarter's money skills.
 - Several subscriptions per customer, or seats.
 - Tax, and Stripe Connect.
 
+## Check your result
+
+In Claude Code with the Quarter plugin, run `guard_check` over your change (the `review-the-money-code-in-this-change` skill wraps it) to confirm the code follows this skill: it flags access or fulfilment that is not reconciled back to Stripe, and names the file and line. It reads only; it changes nothing.
+
 ## Sources
 
 - Stripe, How subscriptions work: statuses and their meanings, the 23-hour window, entitlements.
