@@ -39,7 +39,7 @@ KNOWN_TOOLS = {
     "recurring",
     "spend",
 }
-DEFERRED_NOTE = "Quarter Proofs 0.3.3"
+DEFERRED_NOTE = "Quarter Proofs 0.3.4"  # recurring and its same-day duplicate fix
 
 # The Stripe report each Stripe-reading tool actually consumes (proofs.py HINT strings and arg help are the
 # source of truth). A job skill's download steps must name the right report, so a wrong one fails CI.

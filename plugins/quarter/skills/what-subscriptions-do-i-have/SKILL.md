@@ -21,7 +21,7 @@ I call the Quarter Personal tool `recurring` on your folder. It reads your state
 
 ## If Quarter Personal is not ready yet
 
-The `recurring` part of Quarter Personal is new and needs **Quarter Proofs 0.3.3 or later**. If your Quarter is older than that, I will not pretend to have an answer; I will tell you it needs the update and stop there, so you are never given a made-up list.
+The `recurring` part of Quarter Personal is new and needs **Quarter Proofs 0.3.4 or later**. If your Quarter is older than that, I will not pretend to have an answer; I will tell you it needs the update and stop there, so you are never given a made-up list.
 
 ## How I list them
 
@@ -43,7 +43,7 @@ The answer the person sees:
 
 ```text
 (If Quarter Personal is not ready:)
-Finding your subscriptions needs an update to Quarter Personal (Quarter Proofs 0.3.3 or later). I did not guess. Once it is updated, bring your statement again and I will list them.
+Finding your subscriptions needs an update to Quarter Personal (Quarter Proofs 0.3.4 or later). I did not guess. Once it is updated, bring your statement again and I will list them.
 
 (When it is ready, I fill in the numbers from the file:)
 I found {count} recurring charges in your statement for {range}.

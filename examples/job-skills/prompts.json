@@ -84,18 +84,6 @@
       "writes": "subscriptions.csv"
     },
     {
-      "skill": "where-did-my-money-go-this-month",
-      "command": "personal-spending",
-      "prompt": "Where did my money go this month? My statement is in this folder.",
-      "example": "personal",
-      "files": [
-        "statement.csv"
-      ],
-      "tool": "recurring",
-      "deferred": "needs Quarter Proofs 0.3.3",
-      "writes": "spending.csv"
-    },
-    {
       "skill": "did-any-price-go-up",
       "command": "personal-prices",
       "prompt": "Did any of my prices go up? My statements are in this folder.",

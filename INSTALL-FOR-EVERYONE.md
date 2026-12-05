@@ -37,7 +37,7 @@ Or, from a clone of this repository:
 claude --plugin-dir plugins/quarter
 ```
 
-You will be asked for your files folder and, if you built it yourself, the Quarter command. The slash commands (`/quarter:payouts`, `/quarter:gross-to-net`, `/quarter:webhooks`, `/quarter:guard`, `/quarter:check`, and the Quarter Personal ones `/quarter:personal-subscriptions`, `/quarter:personal-spending`, `/quarter:personal-prices`) are ready once it is installed.
+You will be asked for your files folder and, if you built it yourself, the Quarter command. The slash commands (`/quarter:payouts`, `/quarter:gross-to-net`, `/quarter:webhooks`, `/quarter:guard`, `/quarter:check`, and the Quarter Personal ones `/quarter:personal-subscriptions`, `/quarter:personal-prices`) are ready once it is installed.
 
 ## What you can ask
 
@@ -51,10 +51,9 @@ You will be asked for your files folder and, if you built it yourself, the Quart
 Quarter Personal, for your own money:
 
 - What subscriptions do I have?
-- Where did my money go this month?
 - Did any price go up?
 
-The Quarter Personal answers need Quarter Proofs 0.3.3 or later. If your Quarter is older, it will tell you it needs the update rather than guess.
+The Quarter Personal answers need Quarter Proofs 0.3.4 or later. If your Quarter is older, it will tell you it needs the update rather than guess.
 
 ## What Quarter will not do
 

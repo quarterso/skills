@@ -21,7 +21,7 @@ I call the Quarter Personal tool `recurring` on your folder. It finds the charge
 
 ## If Quarter Personal is not ready yet
 
-Comparing prices over time needs **Quarter Proofs 0.3.3 or later**. If your Quarter is older, I will tell you it needs the update rather than invent a change.
+Comparing prices over time needs **Quarter Proofs 0.3.4 or later**. If your Quarter is older, I will tell you it needs the update rather than invent a change.
 
 ## How I read it
 
@@ -41,7 +41,7 @@ The answer the person sees:
 
 ```text
 (If Quarter Personal is not ready:)
-Comparing prices over time needs an update to Quarter Personal (Quarter Proofs 0.3.3 or later). I did not guess. Once it is updated, bring a few months of statements and I will compare them.
+Comparing prices over time needs an update to Quarter Personal (Quarter Proofs 0.3.4 or later). I did not guess. Once it is updated, bring a few months of statements and I will compare them.
 
 (When it is ready, I fill in the numbers from the file:)
 I compared your repeating charges across {range}.

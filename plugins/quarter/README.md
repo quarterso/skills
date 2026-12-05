@@ -36,12 +36,13 @@ Quarter Ingest is the `quarter-ingest` binary from the ingest repository's relea
 claude --plugin-dir plugins/quarter
 ```
 
-The plugin asks for two settings:
+The plugin asks for three settings:
 
 | Setting | What to give |
 |---|---|
-| `ingest_root` | The one folder Quarter Ingest may read. Nothing outside it is opened. |
-| `ingest_bin` | The `quarter-ingest` binary (default `quarter-ingest` on PATH) |
+| `root` | The one folder Quarter may read. Nothing outside it is opened, and nothing in it is written. |
+| `quarter_bin` | The `quarter` command (default `quarter` on PATH) |
+| `engines_dir` | The folder of pinned, verified engines that `scripts/fetch-engines.py` in the quarter repository fills once |
 
 Check it with `claude plugin validate plugins/quarter`, then run `/mcp` in a session to see the server.
 
