@@ -13,6 +13,7 @@ Fails (exit 1) when:
   - the Quarter Guard skill exports have drifted from the skills (export_skills.py --check).
 It prints every problem at once, then "plugin check: passed" or "plugin check: failed".
 """
+
 import json
 import re
 import subprocess
@@ -50,9 +51,13 @@ def check(root):
         if not manifest.get(key):
             problems.append(f"plugin.json: no {key}")
     if manifest.get("name") and not NAME.match(manifest["name"]):
-        problems.append(f"plugin.json: name {manifest['name']!r} is not lowercase words joined by hyphens")
+        problems.append(
+            f"plugin.json: name {manifest['name']!r} is not lowercase words joined by hyphens"
+        )
     if manifest.get("version") and not VERSION.match(manifest["version"]):
-        problems.append(f"plugin.json: version {manifest['version']!r} is not MAJOR.MINOR.PATCH")
+        problems.append(
+            f"plugin.json: version {manifest['version']!r} is not MAJOR.MINOR.PATCH"
+        )
     settings = manifest.get("userConfig", {})
     for name, entry in settings.items():
         for key in ("type", "title", "description"):
@@ -73,10 +78,14 @@ def check(root):
                 problems.append(f".mcp.json: server {name} has no command")
             for used in SETTING.findall(json.dumps(server)):
                 if used not in settings:
-                    problems.append(f".mcp.json: server {name} uses user_config.{used}, which plugin.json does not declare")
+                    problems.append(
+                        f".mcp.json: server {name} uses user_config.{used}, which plugin.json does not declare"
+                    )
 
     skills = root / "skills"
-    folders = sorted(p for p in skills.iterdir() if p.is_dir()) if skills.is_dir() else []
+    folders = (
+        sorted(p for p in skills.iterdir() if p.is_dir()) if skills.is_dir() else []
+    )
     for folder in folders:
         skill = folder / "SKILL.md"
         if not skill.is_file():
@@ -87,20 +96,34 @@ def check(root):
             problems.append(f"skills/{folder.name}/SKILL.md: no front matter")
             continue
         if meta.get("name") != folder.name:
-            problems.append(f"skills/{folder.name}/SKILL.md: name is {meta.get('name')!r}, not the folder name")
+            problems.append(
+                f"skills/{folder.name}/SKILL.md: name is {meta.get('name')!r}, not the folder name"
+            )
         if not meta.get("description"):
             problems.append(f"skills/{folder.name}/SKILL.md: no description")
 
     for path in sorted(root.rglob("*")):
-        if path.is_file() and path.suffix in {".md", ".mdc", ".json", ".py"} and EM_DASH in path.read_text(errors="replace"):
+        if (
+            path.is_file()
+            and path.suffix in {".md", ".mdc", ".json", ".py"}
+            and EM_DASH in path.read_text(errors="replace")
+        ):
             problems.append(f"{path.relative_to(root)}: holds an em dash")
 
     exporter = root / "export_skills.py"
     if exporter.is_file():
-        run = subprocess.run([sys.executable, "-I", str(exporter), "--check"], check=False, capture_output=True, text=True,
-                             cwd=str(root))
+        run = subprocess.run(
+            [sys.executable, "-I", str(exporter), "--check"],
+            check=False,
+            capture_output=True,
+            text=True,
+            cwd=str(root),
+        )
         if run.returncode != 0:
-            problems.append("Quarter Guard skill exports have drifted from the skills: " + (run.stdout + run.stderr).strip())
+            problems.append(
+                "Quarter Guard skill exports have drifted from the skills: "
+                + (run.stdout + run.stderr).strip()
+            )
     return problems, len(folders), len(servers) if mcp_path.exists() else 0
 
 
