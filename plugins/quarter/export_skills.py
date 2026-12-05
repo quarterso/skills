@@ -22,7 +22,7 @@ NOTE = ("Generated from the Quarter Guard money skills (plugins/quarter/skills) 
 def skills():
     for d in sorted(p for p in (HERE / "skills").iterdir() if (p / "SKILL.md").is_file()):
         text = (d / "SKILL.md").read_text(encoding="utf-8")
-        m = re.match(r"---\n(.*?)\n---\n(.*)", text, re.S)
+        m = re.match(r"---\n(.*?)\n---\n(.*)", text, re.DOTALL)
         if not m:
             raise SystemExit(f"{d.name}: SKILL.md has no frontmatter")
         meta = dict(line.split(": ", 1) for line in m.group(1).splitlines() if ": " in line)
@@ -31,12 +31,12 @@ def skills():
 
 def files():
     out, agents, pack = {}, [f"# Quarter Guard: handling money correctly\n\n{NOTE}\n"], [
-        f"# Quarter Guard prompt pack\n\n{NOTE}\n\nPaste one block at the start of a chat to give the assistant that "
-        "skill.\n"]
+        (f"# Quarter Guard prompt pack\n\n{NOTE}\n\nPaste one block at the start of a chat to give the assistant that "
+        "skill.\n")]
     for name, desc, body in skills():
         out[f"cursor/.cursor/rules/{name}.mdc"] = (f"---\ndescription: {desc}\nglobs:\nalwaysApply: false\n---\n\n"
                                                    f"<!-- {NOTE} -->\n\n{body}\n")
-        agents.append(f"\n## {name}\n\nWhen: {desc}\n\n" + re.sub(r"^(#+) ", r"#\1 ", body, flags=re.M) + "\n")
+        agents.append(f"\n## {name}\n\nWhen: {desc}\n\n" + re.sub(r"^(#+) ", r"#\1 ", body, flags=re.MULTILINE) + "\n")
         pack.append(f"\n## {name}\n\n````text\nFollow these rules for this task ({desc})\n\n{body}\n````\n")
     out["AGENTS.md"] = "".join(agents)
     out["prompt-pack.md"] = "".join(pack)

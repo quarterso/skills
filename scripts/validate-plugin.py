@@ -92,13 +92,12 @@ def check(root):
             problems.append(f"skills/{folder.name}/SKILL.md: no description")
 
     for path in sorted(root.rglob("*")):
-        if path.is_file() and path.suffix in {".md", ".mdc", ".json", ".py"}:
-            if EM_DASH in path.read_text(errors="replace"):
-                problems.append(f"{path.relative_to(root)}: holds an em dash")
+        if path.is_file() and path.suffix in {".md", ".mdc", ".json", ".py"} and EM_DASH in path.read_text(errors="replace"):
+            problems.append(f"{path.relative_to(root)}: holds an em dash")
 
     exporter = root / "export_skills.py"
     if exporter.is_file():
-        run = subprocess.run([sys.executable, "-I", str(exporter), "--check"], capture_output=True, text=True,
+        run = subprocess.run([sys.executable, "-I", str(exporter), "--check"], check=False, capture_output=True, text=True,
                              cwd=str(root))
         if run.returncode != 0:
             problems.append("Quarter Guard skill exports have drifted from the skills: " + (run.stdout + run.stderr).strip())

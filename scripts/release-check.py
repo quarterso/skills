@@ -13,13 +13,17 @@ Fails (exit 1) when a tracked file:
 Then lists, for a person to read, every run of 9 or more digits in fixtures/ (test files must hold invented numbers).
 Secrets are checked separately with gitleaks, as CI does: gitleaks dir . --no-banner --redact
 """
-import hashlib, json, re, subprocess, sys
+import hashlib
+import json
+import re
+import subprocess
+import sys
 from pathlib import Path
 
 CLOSED = re.compile(r"reqwest|tokio|api\.stripe\.com|mercury\.com|plaid\.com|api\.ramp\.com|\btieout\b|\btie_books\b|\bgraph::")
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+\.)+[A-Za-z]{2,}")
 # Reserved test names (RFC 2606) and Quarter's own address.
-OK_EMAIL = re.compile(r"(@example\.(com|org|net)|\.(invalid|example|test)|@quarterfi\.com|@users\.noreply\.github\.com)$", re.I)
+OK_EMAIL = re.compile(r"(@example\.(com|org|net)|\.(invalid|example|test)|@quarterfi\.com|@users\.noreply\.github\.com)$", re.IGNORECASE)
 LONG = re.compile(r"\d{9,}")
 # The names retired before any announcement (renamed 2026-12-03). Case-sensitive, so ordinary words stay usable.
 RETIRED = re.compile(r"\b(Cent|Nickel|Dime)\b|Quarter Files|Quarter Pipelines|QUARTER_FILES_BIN|\bquarter (run|check|runs)\b")
