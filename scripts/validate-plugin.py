@@ -124,7 +124,37 @@ def check(root):
                 "Quarter Guard skill exports have drifted from the skills: "
                 + (run.stdout + run.stderr).strip()
             )
+    problems += _listing(root, manifest)
     return problems, len(folders), len(servers) if mcp_path.exists() else 0
+
+
+def _listing(root, manifest):
+    """The marketplace entry describes the plugin in its own words, and the icon is a 512 px PNG that exists."""
+    problems = []
+    icon = manifest.get("icon")
+    if icon:
+        data = (root / icon).read_bytes()[:24] if (root / icon).is_file() else b""
+        if (
+            data[:8] != b"\x89PNG\r\n\x1a\n"
+            or data[16:24] != (512).to_bytes(4, "big") * 2
+        ):
+            problems.append(
+                f"plugin.json: icon {icon} is not a 512 x 512 PNG in the plugin"
+            )
+    market = root.parent.parent / ".claude-plugin" / "marketplace.json"
+    if market.is_file():
+        for entry in json.loads(market.read_text()).get("plugins", []):
+            if entry.get("name") != manifest.get("name"):
+                continue
+            if entry.get("description") != manifest.get("description"):
+                problems.append(
+                    "marketplace.json: the plugin's description differs from plugin.json"
+                )
+            if "icon" in entry:
+                problems.append(
+                    "marketplace.json: icon belongs in plugin.json, not the entry"
+                )
+    return problems
 
 
 def main():
