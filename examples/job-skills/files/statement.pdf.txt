@@ -1,0 +1,3 @@
+This stands in for a PDF printout a person downloaded by mistake.
+It is not a plain spreadsheet export, so Quarter cannot read it as data.
+The right file to download is the CSV form of the statement.

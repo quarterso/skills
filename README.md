@@ -61,7 +61,7 @@ Exit codes mean the same across the Quarter tools: 0 all clear, 1 something need
 ## Use it with the rest
 
 - **The `quarter` command:** these skills sit beside the Quarter tools (Quarter Ingest, Quarter Flows, Quarter Proofs, Quarter Receipts, Quarter Watch).
-- **The MCP server:** the plugin's `.mcp.json` runs `quarter-ingest mcp`, the read-only file server from the [ingest](https://github.com/quarterso/ingest) repository. Download that binary from its releases.
+- **The MCP server:** the plugin's `.mcp.json` runs `quarter mcp`, one read-only server over every Quarter tool, from the [quarter](https://github.com/quarterso/quarter) repository. Its engines are the published, attested tool releases, fetched and checked once with `scripts/fetch-engines.py`.
 - **Claude Code plugin install:**
 
   ```

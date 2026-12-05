@@ -1,0 +1,99 @@
+{
+  "note": "One scripted prompt per job skill, run against the bundled example files. The job-skills test checks this manifest is complete and consistent, and runs the reading check over each skill's answer template. Tools marked deferred are not released yet (they need Quarter Proofs 0.3.3); their skills must tell the user so instead of failing.",
+  "cases": [
+    {
+      "skill": "did-my-payouts-land",
+      "command": "payouts",
+      "prompt": "Did my payouts land this month? My Stripe and bank files are in this folder.",
+      "example": "payouts",
+      "files": [
+        "stripe-payouts.csv",
+        "bank.csv"
+      ],
+      "tool": "proofs_payouts",
+      "writes": "payouts-check.csv"
+    },
+    {
+      "skill": "what-is-in-this-payout",
+      "command": "gross-to-net",
+      "prompt": "What is in payout po_0003? The breakdown file is in this folder.",
+      "example": "gross-to-net",
+      "files": [
+        "stripe-payouts.csv"
+      ],
+      "tool": "proofs_gross_to_net",
+      "writes": "payout-breakdown.csv"
+    },
+    {
+      "skill": "which-files-can-quarter-read",
+      "command": "check",
+      "prompt": "Which of the files in this folder can Quarter read?",
+      "example": "files",
+      "files": [
+        "bank.csv",
+        "statement.pdf.txt"
+      ],
+      "tool": "check_file",
+      "writes": "files-check.csv"
+    },
+    {
+      "skill": "set-up-a-missing-payout-alert",
+      "command": null,
+      "prompt": "Set up an alert for a missing payout, using the Stripe and bank files in this folder.",
+      "example": "payouts",
+      "files": [
+        "stripe-payouts.csv",
+        "bank.csv"
+      ],
+      "tool": "watch_alerts",
+      "writes": "alert-setup.csv"
+    },
+    {
+      "skill": "did-my-app-miss-stripe-webhooks",
+      "command": "webhooks",
+      "prompt": "Did my app miss any Stripe webhooks? The event files are in this folder.",
+      "example": "webhooks",
+      "files": [
+        "stripe-events.jsonl",
+        "app-events.csv"
+      ],
+      "tool": "proofs_webhooks",
+      "writes": "webhooks-check.csv"
+    },
+    {
+      "skill": "review-the-money-code-in-this-change",
+      "command": "guard",
+      "prompt": "Review the money code in this change. The changed file is in this folder.",
+      "example": "review",
+      "files": [
+        "sample_change.py"
+      ],
+      "tool": "guard_check",
+      "writes": "money-review.csv"
+    },
+    {
+      "skill": "what-subscriptions-do-i-have",
+      "command": "personal-subscriptions",
+      "prompt": "What subscriptions do I have? My statement is in this folder.",
+      "example": "personal",
+      "files": [
+        "statement.csv"
+      ],
+      "tool": "recurring",
+      "deferred": "needs Quarter Proofs 0.3.3",
+      "writes": "subscriptions.csv"
+    },
+    {
+      "skill": "did-any-price-go-up",
+      "command": "personal-prices",
+      "prompt": "Did any of my prices go up? My statements are in this folder.",
+      "example": "personal",
+      "files": [
+        "statement.csv"
+      ],
+      "tool": "recurring",
+      "deferred": "needs Quarter Proofs 0.3.3",
+      "writes": "price-changes.csv"
+    }
+  ]
+}

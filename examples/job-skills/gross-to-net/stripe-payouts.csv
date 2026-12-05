@@ -1,0 +1,7 @@
+payout_id,arrival_date,component,description,amount,currency
+po_0003,2026-11-18,charge,card sale,150000,usd
+po_0003,2026-11-18,charge,card sale,75000,usd
+po_0003,2026-11-18,refund,customer refund,-10000,usd
+po_0003,2026-11-18,fee,stripe processing fee,-5000,usd
+po_0003,2026-11-18,adjustment,dispute reserve,-200,usd
+po_0003,2026-11-18,payout,net paid to bank,209800,usd

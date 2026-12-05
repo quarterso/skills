@@ -63,6 +63,10 @@ and `verify/arrivals.py` (expected arrival times by bank).
 - Fedwire hours, card settlement timing, and RTP or FedNow (they run every day).
 - Non-US calendars (TARGET2, UK bank holidays and others).
 
+## Check your result
+
+In Claude Code with the Quarter plugin, run `guard_check` over your change (the `review-the-money-code-in-this-change` skill wraps it) to confirm the code follows this skill: it flags date maths that counts calendar days where it should count business days, and names the file and line. It reads only; it changes nothing.
+
 ## Sources
 
 - Federal Reserve, K.8 Holidays Observed by the Federal Reserve System 2026-2030.

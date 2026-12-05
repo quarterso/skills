@@ -15,17 +15,23 @@
     "mcp"
   ],
   "userConfig": {
-    "ingest_root": {
+    "root": {
       "type": "directory",
       "title": "Files folder",
-      "description": "The one folder whose files Quarter Ingest may read. Nothing outside it is read.",
+      "description": "The one folder whose files Quarter may read. Nothing outside it is read, and nothing in it is written.",
       "required": true
     },
-    "ingest_bin": {
+    "quarter_bin": {
       "type": "string",
-      "title": "Quarter Ingest command",
-      "description": "The quarter-ingest binary, a name on PATH or a full path.",
-      "default": "quarter-ingest"
+      "title": "Quarter command",
+      "description": "The quarter command, a name on PATH or a full path.",
+      "default": "quarter"
+    },
+    "engines_dir": {
+      "type": "directory",
+      "title": "Engines folder",
+      "description": "The folder of pinned, verified Quarter engines that scripts/fetch-engines.py fills once at install.",
+      "required": true
     }
   }
 }

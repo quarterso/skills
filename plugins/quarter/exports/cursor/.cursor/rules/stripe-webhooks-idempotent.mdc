@@ -63,6 +63,10 @@ def handle(raw: bytes, sig: str) -> int:
 - Event destinations other than webhook endpoints (for example Amazon EventBridge).
 - Fulfilment and access decisions: see the `stripe-app-sync` skill.
 
+## Check your result
+
+In Claude Code with the Quarter plugin, run `guard_check` over your change (the `review-the-money-code-in-this-change` skill wraps it) to confirm the code follows this skill: it flags a webhook handler with no signature check or one not safe to run twice, and names the file and line. It reads only; it changes nothing.
+
 ## Sources
 
 - Stripe, Receive Stripe events in your webhook endpoint: signatures, the 5-minute tolerance, raw body, retries,
