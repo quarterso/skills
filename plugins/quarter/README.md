@@ -4,7 +4,7 @@ Finance tools for AI coders. Version 0.3.1, pre-release. Everything here reads; 
 
 | Inside | What it is | Status |
 |---|---|---|
-| **Quarter Ingest** (MCP server `quarter-ingest`) | Read, check and clean bank and payment export files: OFX, QFX, BAI2, camt.053, NACHA, bank CSV, Stripe, PayPal, Shopify, Adyen, Amazon. Each record cites its source line. | Works. Build the binary first: `cargo build --release -p quarter-files`. |
+| **Quarter Ingest** (MCP server `quarter-ingest`) | Read, check and clean bank and payment export files: OFX, QFX, BAI2, camt.053, NACHA, bank CSV, Stripe, PayPal, Shopify, Adyen, Amazon. Each record cites its source line. | Works. The binary lives in the ingest repository. |
 | **Quarter Guard** (the money skills) | Six skills that teach an AI coder to handle money correctly. | Works. Plain markdown, each skill citing its sources. |
 | **Quarter Data MCP** | Public US bank, enforcement, Treasury and stablecoin data, each answer with its source. | Coming. Not in this plugin yet. |
 
@@ -26,14 +26,13 @@ Each skill names its sources and what it does not cover.
 Install it from this repository's marketplace, in a Claude Code session:
 
 ```
-/plugin marketplace add quarterso/quarter
+/plugin marketplace add quarterso/skills
 /plugin install quarter@quarter
 ```
 
-Quarter Ingest is the `quarter-ingest` binary from the release archive for your system (github.com/quarterso/quarter/releases). From a clone you can build it, and load the plugin from its folder:
+Quarter Ingest is the `quarter-ingest` binary from the ingest repository's release archive for your system (github.com/quarterso/ingest/releases). From a clone of this repository you can load the plugin from its folder:
 
 ```sh
-cargo build --release -p quarter-files
 claude --plugin-dir plugins/quarter
 ```
 

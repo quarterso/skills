@@ -1,0 +1,62 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Read-only. This workflow uses no secrets and never writes to the repository.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# CodeQL is not a workflow here: it is turned on as GitHub's default setup (a repository
+# setting) at go-public, together with the rulesets. gitleaks stays, since it needs no write scope.
+
+jobs:
+  plugin:
+    # The plugin validates and the Quarter Guard exports match the skills, on the oldest and newest
+    # Python this repository supports. Standard library only.
+    name: plugin and skills (${{ matrix.python }})
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.13"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -I scripts/validate-plugin.py plugins/quarter
+      - run: python -I scripts/release-check.py
+      # The example runs and checks its own output, as it would for a user.
+      - run: sh examples/guard/run.sh
+
+  # A ruff lint job is not wired up yet. The monorepo linted python/ only (python/ruff.toml), so the
+  # helpers moved here (plugins/quarter/export_skills.py, scripts/) were never in ruff scope and are not
+  # ruff-clean. Formatting them is a follow-up PR, not part of this behaviour-preserving split. The pinned
+  # ruff (python/requirements-lint.txt) is kept ready for that PR; install it with the exact line the
+  # monorepo used: python -m pip install --require-hashes --only-binary :all: --no-deps -r python/requirements-lint.txt
+
+  secrets:
+    # gitleaks over the whole history, from the official release checked against its published SHA-256.
+    name: secrets (gitleaks)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: |
+          curl -sSfL -o gitleaks.tar.gz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+          ./gitleaks git . --no-banner --redact

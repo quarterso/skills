@@ -1,0 +1,9 @@
+version: 2
+# GitHub Actions only. Dependabot bumps a pinned SHA and its version comment, nothing looser, and never
+# auto-merges: a PR that touches .github/ is reviewed like any workflow change (R2 section 5, PM additions).
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
