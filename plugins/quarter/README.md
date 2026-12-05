@@ -5,10 +5,10 @@ Finance tools for AI coders. Version 0.3.1, pre-release. Everything here reads; 
 | Inside | What it is | Status |
 |---|---|---|
 | **Quarter Ingest** (MCP server `quarter-ingest`) | Read, check and clean bank and payment export files: OFX, QFX, BAI2, camt.053, NACHA, bank CSV, Stripe, PayPal, Shopify, Adyen, Amazon. Each record cites its source line. | Works. The binary lives in the ingest repository. |
-| **Quarter Guard** (the money skills) | Six skills that teach an AI coder to handle money correctly. | Works. Plain markdown, each skill citing its sources. |
+| **The money skills** | Six skills that teach an AI coder to handle money correctly. | Works. Plain markdown, each skill citing its sources. |
 | **Quarter Data MCP** | Public US bank, enforcement, Treasury and stablecoin data, each answer with its source. | Coming. Not in this plugin yet. |
 
-## The Quarter Guard money skills
+## The money skills
 
 | Skill | Teaches |
 |---|---|
@@ -62,4 +62,4 @@ That is the shape Cursor (`.cursor/mcp.json`) and Claude Desktop use. VS Code (`
 
 ## Names
 
-The tools run under one `quarter` command: Quarter Ingest (`quarter ingest`, these file readers), Quarter Flows (`quarter flows`), Quarter Proofs (`quarter proofs`), Quarter Guard (these skills), Quarter Receipts (`quarter receipts`). Quarter Watch (monitoring) and Quarter Data (public data over MCP) are not in this repository yet.
+The tools run under one `quarter` command: Quarter Ingest (`quarter ingest`, these file readers), Quarter Flows (`quarter flows`), Quarter Proofs (`quarter proofs`), Quarter Receipts (`quarter receipts`). Quarter Guard, which checks code for the same money mistakes these skills teach, is its own tool: https://github.com/quarterso/guard. Quarter Watch (monitoring) and Quarter Data (public data over MCP) are not in this repository yet.

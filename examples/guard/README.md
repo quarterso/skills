@@ -1,6 +1,6 @@
-# Quarter Guard: money skills for your AI coding tool
+# The money skills for your AI coding tool
 
-Quarter Guard is six skills that teach an AI coder to handle money correctly: minor units, business days, Stripe webhooks,
+The money skills are six skills that teach an AI coder to handle money correctly: minor units, business days, Stripe webhooks,
 Stripe and database sync, ledgers and payout reconciliation.
 
 - Claude Code: `claude --plugin-dir plugins/quarter`.

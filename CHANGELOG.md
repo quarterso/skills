@@ -1,6 +1,6 @@
 # Changelog
 
-Changes to the Quarter plugin and the Quarter Guard money skills are listed here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow semantic versioning. While the version is below 1.0.0, a minor version may change the public shape.
+Changes to the Quarter plugin and its money skills are listed here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow semantic versioning. While the version is below 1.0.0, a minor version may change the public shape.
 
 ## Unreleased
 

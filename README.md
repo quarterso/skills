@@ -54,13 +54,13 @@ Exit codes mean the same across the Quarter tools: 0 all clear, 1 something need
 
 ## Limits
 
-- These are skills (guidance), not a linter: they teach correct handling, they do not scan your code for money bugs. Code-scanning is Quarter Guard's rules, which get their own repository when they ship.
+- These are skills (guidance), not a linter: they teach correct handling, they do not scan your code for money bugs. Code scanning is Quarter Guard, a separate tool: https://github.com/quarterso/guard.
 - `validate-plugin.py` checks structure (manifest fields, skill front matter, no em dashes, exports in step), not the correctness of the advice. See `scripts/validate-plugin.py` for exactly what it checks.
 - The MCP server named in the plugin (`quarter-ingest`) is not built here; it lives in the ingest repository.
 
 ## Use it with the rest
 
-- **The `quarter` command:** these skills are Quarter Guard, one of the Quarter tools (Quarter Ingest, Quarter Flows, Quarter Proofs, Quarter Receipts, Quarter Watch).
+- **The `quarter` command:** these skills sit beside the Quarter tools (Quarter Ingest, Quarter Flows, Quarter Proofs, Quarter Receipts, Quarter Watch).
 - **The MCP server:** the plugin's `.mcp.json` runs `quarter-ingest mcp`, the read-only file server from the [ingest](https://github.com/quarterso/ingest) repository. Download that binary from its releases.
 - **Claude Code plugin install:**
 
